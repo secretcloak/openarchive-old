@@ -5,6 +5,7 @@ const expressLayouts = require('express-ejs-layouts');
 const pinoHttp = require('pino-http');
 const { randomUUID } = require('node:crypto');
 
+const config = require('./config');
 const logger = require('./logger');
 const { securityHeaders } = require('./middleware/security');
 const { notFound, errorHandler } = require('./middleware/problem');
@@ -19,6 +20,8 @@ function createApp(options = {}) {
   app.set('view engine', 'ejs');
   app.set('views', path.join(__dirname, 'views'));
   app.set('layout', 'layouts/main');
+  app.locals.baseUrl = config.baseUrl;
+  Object.assign(app.locals, require('./views/helpers'));
   app.use(expressLayouts);
 
   // Structured logs with request IDs (NFR-20)
@@ -43,7 +46,7 @@ function createApp(options = {}) {
 
   app.use(require('./routes/auth').createAuthRouter());
   app.use('/api/v1', require('./routes/api'));
-  app.use(require('./routes/pages'));
+  app.use(require('./routes/library').createLibraryRouter());
 
   app.use(notFound);
   app.use(errorHandler);

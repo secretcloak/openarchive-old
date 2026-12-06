@@ -33,6 +33,7 @@ function errorHandler(err, req, res, next) {
       status,
       ...(detail ? { detail } : {}),
       instance: req.originalUrl,
+      ...(status < 500 && err.errors ? { errors: err.errors } : {}),
     });
     return;
   }

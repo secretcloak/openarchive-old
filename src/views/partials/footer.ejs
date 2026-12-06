@@ -1,15 +1,41 @@
 <footer class="site-footer">
-  <div class="container">
-    <nav aria-label="Footer">
-      <ul class="nav-list">
-        <li><a href="/about">About</a></li>
-        <li><a href="/help">Help</a></li>
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="/"><%- include('brand-mark') %><span>OpenArchive</span></a>
+      <p class="footer-tagline">Keep knowledge alive: every link preserved, every source verifiable. Free for everyone, with no ads and no trackers.</p>
+    </div>
+    <nav aria-labelledby="footer-explore">
+      <h2 id="footer-explore">Explore</h2>
+      <ul>
+        <li><a href="/library/texts">Texts &amp; Books</a></li>
+        <li><a href="/library/audio">Audio</a></li>
+        <li><a href="/library/video">Video</a></li>
+        <li><a href="/library/images">Images</a></li>
+        <li><a href="/library/software">Software</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="footer-tools">
+      <h2 id="footer-tools">Tools</h2>
+      <ul>
+        <li><a href="/archive/new">Archive a page</a></li>
+        <li><a href="/upload">Upload</a></li>
+        <li><a href="/api/v1">Developer API</a></li>
+        <li><a href="/help">Help &amp; FAQ</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="footer-about">
+      <h2 id="footer-about">About</h2>
+      <ul>
+        <li><a href="/about">About us</a></li>
         <li><a href="/contact">Contact</a></li>
         <li><a href="/terms">Terms</a></li>
         <li><a href="/privacy">Privacy</a></li>
         <li><a href="/copyright">Copyright</a></li>
       </ul>
     </nav>
-    <p>OpenArchive · Folk Valley · Course 313 Web Engineering</p>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <%= new Date().getFullYear() %> OpenArchive · Folk Valley</span>
+    <span>Content is shared under the licence shown on each item.</span>
   </div>
 </footer>

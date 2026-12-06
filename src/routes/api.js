@@ -9,4 +9,6 @@ router.get('/', (req, res) => {
   res.json({ name: 'OpenArchive API', version: 'v1', build: pkg.version, docs: '/docs/openapi.yaml' });
 });
 
+router.use(require('./api-items').createItemsApi());
+
 module.exports = router;

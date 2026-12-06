@@ -1,13 +1,62 @@
 <section class="hero">
-  <h1>Keep knowledge alive</h1>
-  <p>Every link preserved, every source verifiable. A free library of openly licensed texts, audio, video, images and software, plus an archive of the web.</p>
+  <div class="container">
+    <span class="eyebrow"><span class="dot"></span> Free · Open licences · No trackers</span>
+    <h1>Keep knowledge <em>alive</em>.</h1>
+    <p class="hero-lead">A free library of openly licensed books, audio, video, images and software, and an archive that keeps dated copies of the web. Every link preserved, every source verifiable.</p>
+    <form class="hero-search" action="/search" method="get" role="search">
+      <label for="hero-q" class="visually-hidden">Search the library</label>
+      <input id="hero-q" name="q" type="search" placeholder="Try “Shakespeare”, “jazz 1920s” or “maps”" autocomplete="off">
+      <button type="submit"><%- include('../partials/icon', { name: 'search' }) %> Search</button>
+    </form>
+    <p class="hero-hints">Or browse
+      <% categories.forEach(function (c, i) { %><a href="/library/<%= c.slug %>"><%= c.name.toLowerCase() %></a><%= i < categories.length - 2 ? ', ' : i === categories.length - 2 ? ' and ' : '.' %><% }) %>
+    </p>
+    <div class="hero-stats" aria-label="Library at a glance">
+      <div><strong><%= formatNumber(total) %></strong><span>items in the library</span></div>
+      <div><strong>5</strong><span>categories</span></div>
+      <div><strong>SHA-256</strong><span>fingerprint on every file</span></div>
+    </div>
+  </div>
 </section>
 
-<section aria-labelledby="categories-heading">
-  <h2 id="categories-heading">Browse the library</h2>
+<section class="section container" aria-labelledby="categories-heading">
+  <div class="section-head"><h2 id="categories-heading">Browse the library</h2><a href="/search">Search everything →</a></div>
   <ul class="category-grid">
     <% categories.forEach(function (c) { %>
-      <li><a class="category-card" href="/library/<%= c.slug %>"><%= c.name %></a></li>
+      <li>
+        <a class="category-card cat-<%= c.slug %>" href="/library/<%= c.slug %>">
+          <span class="cat-icon"><%- include('../partials/icon', { name: c.slug }) %></span>
+          <strong><%= c.name %></strong>
+          <span><%= formatNumber(categoryCounts[c.slug]) %> <%= categoryCounts[c.slug] === 1 ? 'item' : 'items' %></span>
+        </a>
+      </li>
     <% }) %>
   </ul>
 </section>
+
+<% if (trending.length) { %>
+<section class="section container" aria-labelledby="trending-heading">
+  <div class="section-head"><h2 id="trending-heading">Trending this week</h2></div>
+  <ul class="item-grid"><% trending.slice(0, 4).forEach(function (item) { %><%- include('../partials/item-card', { item }) %><% }) %></ul>
+</section>
+<% } %>
+
+<section class="section container" aria-labelledby="recent-heading">
+  <div class="section-head"><h2 id="recent-heading">Recently added</h2><a href="/search?sort=newest">See all →</a></div>
+  <% if (recent.length) { %>
+    <ul class="item-grid"><% recent.forEach(function (item) { %><%- include('../partials/item-card', { item }) %><% }) %></ul>
+  <% } else { %>
+    <div class="empty">
+      <h3>The shelves are still empty</h3>
+      <p>Be the first to share an openly licensed book, recording, film, image or program.</p>
+      <a class="btn" href="/upload"><%- include('../partials/icon', { name: 'upload' }) %> Upload an item</a>
+    </div>
+  <% } %>
+</section>
+
+<% if (popular.length) { %>
+<section class="section container" aria-labelledby="popular-heading">
+  <div class="section-head"><h2 id="popular-heading">Most viewed</h2><a href="/search?sort=views">See all →</a></div>
+  <ul class="item-grid"><% popular.slice(0, 4).forEach(function (item) { %><%- include('../partials/item-card', { item }) %><% }) %></ul>
+</section>
+<% } %>

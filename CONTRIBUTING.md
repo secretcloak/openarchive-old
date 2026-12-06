@@ -8,7 +8,7 @@
 | `luqman` | Luqman Shahzad | Back end: REST API, auth, uploads, search, capture worker |
 | `ahmed` | Ahmed Ali | Front end: design system, responsive and accessible pages, UI tests |
 
-For a larger feature, branch off your own branch, for example `luqman/auth` or `ahmed/design-system`, and open the pull request into `main`.
+For a larger feature, branch off your own branch with a dash, for example `luqman-library` or `ahmed-design-system` (Git cannot have both `ahmed` and `ahmed/x`), and open the pull request into `main`.
 
 ## Day-to-day
 

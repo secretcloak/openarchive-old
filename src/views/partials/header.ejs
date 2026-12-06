@@ -1,17 +1,21 @@
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/">OpenArchive</a>
-    <form class="search-form" action="/search" method="get" role="search">
-      <label for="q" class="visually-hidden">Search the library</label>
-      <input id="q" name="q" type="search" placeholder="Search books, audio, video…">
-      <button type="submit">Search</button>
+    <a class="brand" href="/" aria-label="OpenArchive home"><%- include('brand-mark') %><span>OpenArchive</span></a>
+    <% if (currentPath !== '/') { %>
+    <form class="header-search" action="/search" method="get" role="search">
+      <label for="header-q" class="visually-hidden">Search the library</label>
+      <%- include('icon', { name: 'search' }).replace('<svg', '<svg class="search-icon"') %>
+      <input id="header-q" name="q" type="search" placeholder="Search the library" autocomplete="off">
+      <button type="submit" class="btn-sm">Search</button>
     </form>
-    <nav aria-label="Main">
+    <% } %>
+    <nav class="main-nav" aria-label="Main">
       <ul class="nav-list">
-        <li><a href="/library/texts">Library</a></li>
-        <li><a href="/archive/new">Web Archive</a></li>
+        <li><a href="/search" <%- currentPath.startsWith('/library') || currentPath === '/search' ? 'aria-current="page"' : '' %>>Library</a></li>
+        <li><a href="/archive/new" <%- currentPath.startsWith('/archive') ? 'aria-current="page"' : '' %>>Web Archive</a></li>
         <% if (user) { %>
-          <li><a href="/account"><%= user.display_name || user.username %></a></li>
+          <li><a href="/upload" <%- currentPath === '/upload' ? 'aria-current="page"' : '' %>>Upload</a></li>
+          <li><a href="/account/uploads" <%- currentPath.startsWith('/account') ? 'aria-current="page"' : '' %>><%= user.display_name || user.username %></a></li>
           <li>
             <form method="post" action="/logout" class="inline-form">
               <input type="hidden" name="_csrf" value="<%= csrfToken %>">
@@ -20,7 +24,7 @@
           </li>
         <% } else { %>
           <li><a href="/login">Log in</a></li>
-          <li><a href="/register">Register</a></li>
+          <li><a class="btn btn-sm" href="/register">Join free</a></li>
         <% } %>
       </ul>
     </nav>

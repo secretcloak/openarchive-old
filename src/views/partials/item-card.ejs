@@ -1,0 +1,19 @@
+<% const cat = getCategory(item.type); const lic = getLicense(item.license); %>
+<li class="item-card cat-<%= item.type %>">
+  <div class="item-thumb cat-<%= item.type %>">
+    <% if (item.type === 'images' && item.mime !== 'image/svg+xml') { %>
+      <img src="/items/<%= item.slug %>/file" alt="" loading="lazy" decoding="async">
+    <% } else { %>
+      <%- include('icon', { name: item.type }) %>
+    <% } %>
+  </div>
+  <div class="item-body">
+    <span class="item-type"><%= cat ? cat.singular : item.type %><%= item.year ? ' · ' + item.year : '' %></span>
+    <h3><a href="/items/<%= item.slug %>"><%= item.title %></a></h3>
+    <% if (item.creator) { %><p class="item-meta"><%= item.creator %></p><% } %>
+    <div class="item-foot">
+      <span class="badge badge-license" title="<%= lic ? lic.name : item.license %>"><%= lic ? lic.short : item.license %></span>
+      <span><%= formatNumber(item.view_count) %> views</span>
+    </div>
+  </div>
+</li>
