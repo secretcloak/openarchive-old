@@ -121,3 +121,15 @@ Status of one of your own capture jobs: `queued`, `processing`, `done` (with `sn
 ## `GET /api/v1/captures/{id}/events`
 
 The same status as a [server-sent event](https://developer.mozilla.org/docs/Web/API/Server-sent_events) stream: one `status` event each time it changes, ending when the job is `done` or `failed`.
+
+## `POST /api/v1/link-check`
+
+Link Doctor (FR-24). Checks up to 50 links and finds the archived copy of each closest to a date. Send either a list or free text (links, `www.` addresses and `doi:` identifiers are picked out of it):
+
+```bash
+curl -X POST https://your-domain/api/v1/link-check \
+  -H 'Content-Type: application/json' \
+  -d '{"urls": ["https://example.org/report", "https://gone.example.net/page"], "at": "2024-05-01"}'
+```
+
+Each result has `status` (`ok`, `moved`, `broken`, `unreachable`, `restricted` or `invalid`), `httpStatus`, `finalUrl` (after redirects), a human-readable `note`, and `copy` (`capturedAt`, `href` to the replay page, `count` of copies) or `null`. Visitors can run 10 checks an hour, signed-in members 30; the usual 120 requests a minute API limit also applies.

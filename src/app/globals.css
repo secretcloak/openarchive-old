@@ -775,3 +775,22 @@ details.add-to-collection fieldset { border: 0; padding: 0; margin: 0; }
 .schedule-note { margin-top: 1.5rem; }
 .admin-subhead { font-family: var(--font-sans); font-size: 1.05rem; margin: 2rem 0 .35rem; }
 .section .info-stats { margin-top: 0; }
+
+/* ---------- Link Doctor (FR-24) ---------- */
+.link-doctor-form textarea { font-family: var(--font-mono); font-size: .88rem; }
+.link-doctor-row { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: flex-end; justify-content: space-between; }
+.link-doctor-row .field { flex: 1 1 320px; margin-bottom: 0; }
+.link-doctor-row input[type="date"] { max-width: 14rem; }
+.link-doctor-row .btn { margin-bottom: 1.6rem; }
+.link-doctor-progress { display: flex; gap: .6rem; align-items: center; color: var(--ink-2); margin: 1rem 0 0; }
+.link-results .section-head { align-items: flex-start; gap: 1rem; }
+.link-results .section-head p { margin: .25rem 0 0; }
+.link-summary { list-style: none; padding: 0; margin: 0 0 1rem; }
+.link-table td { vertical-align: top; }
+.link-table .url-cell a { overflow-wrap: anywhere; }
+.link-table .url-cell span, .link-table td > .small { display: block; margin-top: .2rem; overflow-wrap: anywhere; font-family: var(--font-sans); }
+.link-table td:nth-child(2) { white-space: nowrap; }
+.link-table tr.link-broken, .link-table tr.link-unreachable { background: color-mix(in srgb, var(--red-soft) 55%, transparent); }
+.link-archive-all { margin-top: 1rem; display: block; }
+.link-archive-all p { margin: 0 0 .75rem; }
+.link-doctor-note { margin-top: 2rem; max-width: 70ch; }

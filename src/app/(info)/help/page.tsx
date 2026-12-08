@@ -69,6 +69,7 @@ const GROUPS: Group[] = [
       { id: 'archive-limits', q: 'Is there a limit?', a: <p>Each account can archive {DAILY_QUOTA.user} pages a day. If someone saved the same address in the last few minutes, we show you that copy instead of making another.</p> },
       { id: 'archive-fail', q: 'Why could a page not be saved?', a: <p>The site may block archiving in its robots.txt, ask us not to keep copies, need a log-in, or not respond in time. We try three times before giving up. We never save private network addresses.</p> },
       { id: 'archive-scripts', q: 'Why does an archived page look slightly different?', a: <p>For your safety, archived pages are shown with their scripts switched off, so menus, videos and other interactive parts may not work. Text, images and layout are kept as they were.</p> },
+      { id: 'link-doctor', q: 'How do I check the links in my bibliography?', a: <p>Paste it into <Link href="/link-doctor">Link Doctor</Link>. It checks every link, tells you which are broken or have moved, and links to the archived copy closest to the date you choose. Signed-in members can archive all working links that have no copy yet in one click.</p> },
       { id: 'verify', q: 'How can I tell a copy has not been changed?', a: <p>Each copy records a SHA-256 fingerprint of the page as it was saved, shown in the <strong>Cite</strong> panel. Quote it with your citation so readers can confirm they are looking at exactly the same copy.</p> },
     ],
   },

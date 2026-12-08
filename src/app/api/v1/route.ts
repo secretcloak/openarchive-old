@@ -15,6 +15,7 @@ export function GET() {
       captures: 'POST /api/v1/captures (signed in)',
       capture: '/api/v1/captures/{id}',
       capture_events: '/api/v1/captures/{id}/events (Server-Sent Events)',
+      link_check: 'POST /api/v1/link-check {urls|text, at?}',
     },
     documentation: 'https://github.com/secretcloak/openarchive/blob/main/docs/API.md',
   });

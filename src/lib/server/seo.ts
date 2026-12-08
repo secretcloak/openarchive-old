@@ -30,6 +30,7 @@ export async function sitemapEntries(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/search`, changeFrequency: 'daily', priority: 0.5 },
     { url: `${base}/collections`, changeFrequency: 'daily', priority: 0.6 },
     { url: `${base}/archive`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${base}/link-doctor`, changeFrequency: 'monthly', priority: 0.5 },
     ...CATEGORIES.map((c) => ({ url: `${base}/library/${c.slug}`, changeFrequency: 'daily' as const, priority: 0.8 })),
     ...INFO_PAGES.map((p) => ({ url: `${base}${p.href}`, changeFrequency: 'monthly' as const, priority: 0.3 })),
     ...itemRows.map((r) => ({ url: `${base}/items/${r.slug}`, lastModified: r.updatedAt, changeFrequency: 'monthly' as const, priority: 0.7 })),

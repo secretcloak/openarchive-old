@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import Icon from '@/components/Icon';
 import { SnapshotGrid } from '@/components/SnapshotCard';
 import { formatCount } from '@/lib/library';
@@ -60,6 +61,16 @@ export default async function ArchivePage({ searchParams }: PageProps<'/archive'
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="section container" aria-labelledby="doctor-heading">
+        <div className="cta-band">
+          <div>
+            <h2 id="doctor-heading">Checking a whole bibliography?</h2>
+            <p>Link Doctor checks every link in a reference list at once, finds the broken ones and points to their archived copies.</p>
+          </div>
+          <Link className="btn" href="/link-doctor">Open Link Doctor</Link>
+        </div>
       </section>
 
       {recent.length > 0 && (
